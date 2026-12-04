@@ -1,332 +1,733 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Atharv Verma - Cybersecurity student, developer and aspiring security researcher.">
+
+    <meta name="description"
+        content="Atharv Verma - Cybersecurity student, aspiring penetration tester and developer.">
+
     <title>Atharv Verma | Cybersecurity Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="#home" class="logo">AV<span>.</span></a>
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav class="navbar">
 
-        <button class="menu-toggle" id="menuToggle"
+            <a href="#" class="logo">
+                AV<span>.</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
                 aria-label="Toggle navigation" aria-expanded="false">
-            ☰
-        </button>
+                ☰
+            </button>
 
-        <nav id="navMenu">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="hero-tag">
+                    <span class="status-dot"></span>
+                    CYBERSECURITY STUDENT & DEVELOPER
+                </p>
+
+                <h1>
+                    Hi, I'm <span>Atharv Verma.</span>
+                </h1>
+
+                <h2>
+                    Building skills. Exploring security.
+                    Creating solutions.
+                </h2>
+
+                <p class="hero-description">
+                    I'm a Computer Science student specializing in
+                    Cyber Security 
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="btn btn-primary">
+                        Explore My Work
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Get In Touch
+                    </a>
+
+                </div>
+
+                <div class="social-links">
+
+                    <a href="https://github.com/atharvverma29"
+                        target="_blank" rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/atharv-verma-a487b7428/"
+                        target="_blank" rel="noopener noreferrer">
+                        LinkedIn ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="glow-circle"></div>
+                <div class="hero-card">
+                    <span class="terminal-label">PROFILE_STATUS</span>
+                    <p><span class="terminal-green">●</span> Learning Mode Active</p>
+                    <p>Field: Cybersecurity</p>
+                    <p>Focus: Network Security</p>
+                    <p>Goal: Offensive Security</p>
+                    <p class="terminal-bottom">root@atharv:~$ <span>_</span></p>
+                </div>
+            </div>
+
+        </section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about section-padding" id="about">
+
+    <div class="section-heading">
+        <p class="section-tag">GET TO KNOW ME</p>
+        <h2>About <span>Me.</span></h2>
+        <p class="section-subtitle">
+            A little about my background, interests and goals.
+        </p>
+    </div>
+
+    <div class="about-container">
+
+        <!-- LEFT SIDE -->
+        <div class="about-content">
+
+            <h3>Exploring the world of Cybersecurity.</h3>
+
+            <p>
+                I'm Atharv Verma, a Computer Science undergraduate at Bennett University.
+            </p>
+
+            <p>
+                I'm interested in understanding how systems,
+                networks and applications work, and how they
+                can be secured against potential threats.
+            </p>
+
+            <p>
+                Currently, I'm developing my foundations in
+                Python programming, computer networking,
+                Linux and cybersecurity through hands-on
+                learning and practical projects.
+            </p>
+
+            <p>
+                My long-term goal is to build a career in
+                offensive security, particularly penetration
+                testing and red teaming.
+            </p>
+
+            <a href="#projects" class="about-link">
+                Explore my projects →
+            </a>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="about-profile">
+
+            <div class="profile-top">
+                <div class="profile-icon">AV</div>
+
+                <div>
+                    <h3>Atharv Verma</h3>
+                    <p>Cybersecurity Student</p>
+                </div>
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-detail">
+                <span>EDUCATION</span>
+                <p>B.Tech CSE - Cyber Security</p>
+            </div>
+
+            <div class="profile-detail">
+                <span>UNIVERSITY</span>
+                <p>Bennett University</p>
+            </div>
+
+            <div class="profile-detail">
+                <span>PRIMARY INTEREST</span>
+                <p>Offensive Security</p>
+            </div>
+
+            <div class="profile-detail">
+                <span>CAREER DIRECTION</span>
+                <p>Penetration Testing & Red Teaming</p>
+            </div>
+
+            <div class="profile-detail">
+                <span>LOCATION</span>
+                <p>India</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INTEREST CARDS -->
+    <div class="about-cards">
+
+        <div class="about-card">
+            <span class="card-number">01</span>
+            <h3>Cybersecurity</h3>
+            <p>
+                Learning security fundamentals, vulnerability
+                assessment and offensive security concepts.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <span class="card-number">02</span>
+            <h3>Networking & Linux</h3>
+            <p>
+                Exploring network fundamentals, system
+                administration and command-line tools.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <span class="card-number">03</span>
+            <h3>Development</h3>
+            <p>
+                Building practical projects using Python
+                and web technologies to strengthen my skills.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section class="skills section-padding" id="skills">
+
+    <div class="section-heading">
+        <p class="section-tag">WHAT I'M LEARNING</p>
+
+        <h2>Technical <span>Skills.</span></h2>
+
+        <p class="section-subtitle">
+            Technologies and tools I'm exploring through
+            coursework, self-learning and practical projects.
+        </p>
+    </div>
+
+
+    <div class="skills-grid">
+
+        <!-- PROGRAMMING -->
+        <div class="skill-card">
+
+            <div class="skill-card-header">
+                <span class="skill-icon">&lt;/&gt;</span>
+                <span class="skill-index">01</span>
+            </div>
+
+            <h3>Programming</h3>
+
+            <p class="skill-description">
+                Building programming fundamentals and
+                problem-solving skills.
+            </p>
+
+            <div class="skill-tags">
+                <span>Python</span>
+            </div>
+
+            <div class="skill-status">
+                <span class="status-indicator"></span>
+                Currently Learning
+            </div>
+
+        </div>
+
+
+        <!-- WEB DEVELOPMENT -->
+        <div class="skill-card">
+
+            <div class="skill-card-header">
+                <span class="skill-icon">WEB</span>
+                <span class="skill-index">02</span>
+            </div>
+
+            <h3>Web Development</h3>
+
+            <p class="skill-description">
+                Creating responsive websites and
+                exploring frontend development.
+            </p>
+
+            <div class="skill-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+            <div class="skill-status">
+                <span class="status-indicator"></span>
+                Currently Learning
+            </div>
+
+        </div>
+
+
+        <!-- CYBERSECURITY -->
+        <div class="skill-card">
+
+            <div class="skill-card-header">
+                <span class="skill-icon">SEC</span>
+                <span class="skill-index">03</span>
+            </div>
+
+            <h3>Cybersecurity</h3>
+
+            <p class="skill-description">
+                Exploring security fundamentals,
+                reconnaissance and vulnerability assessment.
+            </p>
+
+            <div class="skill-tags">
+                <span>Nmap</span>
+                <span>Reconnaissance</span>
+                <span>Security Fundamentals</span>
+            </div>
+
+            <div class="skill-status">
+                <span class="status-indicator"></span>
+                Learning Through Projects
+            </div>
+
+        </div>
+
+
+        <!-- OPERATING SYSTEMS -->
+        <div class="skill-card">
+
+            <div class="skill-card-header">
+                <span class="skill-icon">OS</span>
+                <span class="skill-index">04</span>
+            </div>
+
+            <h3>Operating Systems</h3>
+
+            <p class="skill-description">
+                Working with Linux environments
+                and command-line tools.
+            </p>
+
+            <div class="skill-tags">
+                <span>Linux</span>
+                <span>Kali Linux</span>
+            </div>
+
+            <div class="skill-status">
+                <span class="status-indicator"></span>
+                Practicing
+            </div>
+
+        </div>
+
+
+        <!-- NETWORKING -->
+        <div class="skill-card">
+
+            <div class="skill-card-header">
+                <span class="skill-icon">NET</span>
+                <span class="skill-index">05</span>
+            </div>
+
+            <h3>Networking</h3>
+
+            <p class="skill-description">
+                Understanding network communication,
+                protocols and reconnaissance.
+            </p>
+
+            <div class="skill-tags">
+                <span>TCP/IP</span>
+                <span>DNS</span>
+                <span>Ports</span>
+            </div>
+
+            <div class="skill-status">
+                <span class="status-indicator"></span>
+                Building Foundations
+            </div>
+
+        </div>
+
+
+        <!-- DEVELOPMENT TOOLS -->
+        <div class="skill-card">
+
+            <div class="skill-card-header">
+                <span class="skill-icon">DEV</span>
+                <span class="skill-index">06</span>
+            </div>
+
+            <h3>Development Tools</h3>
+
+            <p class="skill-description">
+                Using development environments and
+                version control for project development.
+            </p>
+
+            <div class="skill-tags">
+                <span>VS Code</span>
+                <span>Git</span>
+                <span>GitHub</span>
+            </div>
+
+            <div class="skill-status">
+                <span class="status-indicator"></span>
+                Practicing
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section class="projects section-padding" id="projects">
+
+    <div class="section-heading">
+
+        <p class="section-tag">MY WORK</p>
+
+        <h2>Featured <span>Projects.</span></h2>
+
+        <p class="section-subtitle">
+            Practical projects where I apply my programming
+            and cybersecurity knowledge.
+        </p>
+
+    </div>
+
+
+    <div class="projects-grid">
+
+
+        <!-- PROJECT 1 -->
+
+        <article class="project-card">
+
+            <div class="project-visual visual-one">
+
+                <span class="project-visual-label">
+                    NETWORK RECONNAISSANCE
+                </span>
+
+                <div class="project-terminal">
+                    <p>root@recon:~$ python main.py</p>
+                    <p>Initializing reconnaissance...</p>
+                    <p class="project-terminal-green">
+                        [✓] Tool initialized
+                    </p>
+                    <p>root@recon:~$ <span>_</span></p>
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <div class="project-meta">
+                    <span>01 / SECURITY TOOL</span>
+                    <span class="project-status">Built</span>
+                </div>
+
+                <h3>Network Recon Tool</h3>
+
+                <p>
+                    A Python-based network reconnaissance
+                    tool designed to perform structured
+                    target validation and reconnaissance tasks.
+                </p>
+
+                <div class="project-tags">
+                    <span>Python</span>
+                    <span>Networking</span>
+                    <span>CLI</span>
+                </div>
+
+                <a href="https://github.com/atharvverma29/Network---Recon---Tool"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link">
+                    View on GitHub ↗
+                </a>
+
+            </div>
+
+        </article>
+
+
+ 
+        <!-- PROJECT 3 -->
+
+        <article class="project-card">
+
+            <div class="project-visual visual-three">
+
+                <span class="project-visual-label">
+                    PHISHING ANALYSIS
+                </span>
+
+                <div class="project-terminal">
+                    <p>root@phishlab:~$ python app.py</p>
+                    <p>Initializing Flask application...</p>
+                    <p class="project-terminal-green">
+                        [✓] Analysis interface ready
+                    </p>
+                    <p>root@phishlab:~$ <span>_</span></p>
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <div class="project-meta">
+                    <span>03 / SECURITY APPLICATION</span>
+                    <span class="project-status">Built</span>
+                </div>
+
+                <h3>PhishGuard</h3>
+
+                <p>
+                    A web-based security analysis project
+                    exploring suspicious URLs, security
+                    headers and phishing risk assessment.
+                </p>
+
+                <div class="project-tags">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>Web Security</span>
+                </div>
+
+                <a href="https://github.com/atharvverma29/PhishGuard"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-link">
+                    View on GitHub ↗
+                </a>
+                </span>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact section-padding" id="contact">
+
+    <div class="contact-container">
+
+        <div class="section-heading">
+
+            <p class="section-tag">GET IN TOUCH</p>
+
+            <h2>Let's <span>Connect.</span></h2>
+
+            <p class="section-subtitle">
+                Interested in cybersecurity, technology,
+                projects or collaboration? Feel free to reach out.
+            </p>
+
+        </div>
+
+
+        <div class="contact-content">
+
+            <!-- LEFT SIDE -->
+
+            <div class="contact-message">
+
+                <h3>Have an opportunity or an idea?</h3>
+
+                <p>
+                    I'm always interested in connecting with
+                    people, learning about new
+                    opportunities and collaborating on
+                    meaningful projects.
+                </p>
+
+                <a href="mailto:avv20088@gmail.com"
+                    class="btn btn-primary">
+                    Send Me an Email ↗
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="contact-details">
+
+                <a href="mailto:avv20088@gmail.com"
+                    class="contact-item">
+
+                    <div class="contact-icon">@</div>
+
+                    <div>
+                        <span>EMAIL</span>
+                        <p>avv20088@gmail.com</p>
+                    </div>
+
+                    <span class="contact-arrow">↗</span>
+
+                </a>
+
+
+                <a href="https://github.com/atharvverma29"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-item">
+
+                    <div class="contact-icon">GH</div>
+
+                    <div>
+                        <span>GITHUB</span>
+                        <p>github.com/atharvverma29</p>
+                    </div>
+
+                    <span class="contact-arrow">↗</span>
+
+                </a>
+
+
+                <a href="https://www.linkedin.com/in/atharv-verma-a487b7428/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-item">
+
+                    <div class="contact-icon">IN</div>
+
+                    <div>
+                        <span>LINKEDIN</span>
+                        <p>Atharv Verma</p>
+                    </div>
+
+                    <span class="contact-arrow">↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a href="#home" class="logo">
+                AV<span>.</span>
+            </a>
+
+            <p>
+                Learning, building and exploring
+                the world of cybersecurity.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#contact" class="nav-contact">Contact Me</a>
-        </nav>
-    </header>
+            <a href="#contact">Contact</a>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero section" id="home">
-            <div class="hero-content">
-                <p class="eyebrow">
-                    <span class="status-dot"></span>
-                    OPEN TO LEARNING & OPPORTUNITIES
-                </p>
+        </div>
 
-                <h1>Hi, I'm <span>Atharv Verma</span></h1>
 
-                <h2>
-                    I explore the world of
-                    <span class="typing-text" id="typingText">
-                        Cybersecurity
-                    </span>
-                </h2>
+        <div class="footer-bottom">
 
-                <p class="hero-description">
-                    B.Tech CSE student specializing in Cyber Security
-                    at Bennett University. Interested in ethical hacking,
-                    network security, Python development and building
-                    practical security tools.
-                </p>
+            <p>
+                © 2026 Atharv Verma. All rights reserved.
+            </p>
 
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        Explore My Work ↗
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        Get In Touch
-                    </a>
-                </div>
+            <a href="#home">
+                Back to top ↑
+            </a>
 
-                <div class="social-links">
-                    <a href="https://github.com/atharvverma29"
-                       target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a href="www.linkedin.com/in/atharv-verma-a487b7428"
-                       target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                </div>
-            </div>
+        </div>
 
-            <div class="terminal">
-                <div class="terminal-header">
-                    <div class="terminal-dots">
-                        <span></span><span></span><span></span>
-                    </div>
-                    <span>atharv@portfolio:~</span>
-                </div>
+    </div>
 
-                <div class="terminal-body">
-                    <p><span class="terminal-green">atharv@portfolio</span>:~$ whoami</p>
-                    <p class="terminal-output">Cybersecurity Student</p>
+</footer>
 
-                    <p><span class="terminal-green">atharv@portfolio</span>:~$ cat interests.txt</p>
-                    <p class="terminal-output">
-                        Ethical Hacking<br>
-                        Network Security<br>
-                        Python Development<br>
-                        Security Research
-                    </p>
 
-                    <p><span class="terminal-green">atharv@portfolio</span>:~$ status</p>
-                    <p class="terminal-output">
-                        Learning. Building. Improving.
-                    </p>
 
-                    <p class="terminal-green">
-                        atharv@portfolio:~$ <span class="cursor">▋</span>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section class="section" id="about">
-            <div class="section-heading">
-                <p class="section-label">01 / ABOUT ME</p>
-                <h2>Behind the <span>Keyboard</span></h2>
-            </div>
-
-            <div class="about-grid">
-                <div class="about-text">
-                    <h3>Curiosity drives my learning.</h3>
-                    <p>
-                        I'm Atharv Verma, a Computer Science undergraduate
-                        specializing in Cyber Security at Bennett University.
-                    </p>
-                    <p>
-                        I'm developing my foundation in programming,
-                        networking, Linux and cybersecurity through
-                        hands-on projects and continuous learning.
-                    </p>
-                    <p>
-                        My goal is to become a skilled security professional
-                        who can understand systems, identify vulnerabilities
-                        responsibly and build useful security solutions.
-                    </p>
-                </div>
-
-                <div class="about-card">
-                    <div class="info-item">
-                        <span>EDUCATION</span>
-                        <strong>B.Tech CSE - Cyber Security</strong>
-                    </div>
-                    <div class="info-item">
-                        <span>UNIVERSITY</span>
-                        <strong>Bennett University</strong>
-                    </div>
-                    <div class="info-item">
-                        <span>INTEREST</span>
-                        <strong>Penetration Testing & Network Security</strong>
-                    </div>
-                    <div class="info-item">
-                        <span>LOCATION</span>
-                        <strong>India</strong>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section class="section" id="skills">
-            <div class="section-heading">
-                <p class="section-label">02 / TECHNICAL SKILLS</p>
-                <h2>My <span>Toolkit</span></h2>
-                <p class="section-subtitle">
-                    Technologies and tools I'm learning and using.
-                </p>
-            </div>
-
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <span class="skill-icon">⌨</span>
-                    <h3>Programming</h3>
-                    <p>Python, JavaScript</p>
-                </div>
-
-                <div class="skill-card">
-                    <span class="skill-icon">🌐</span>
-                    <h3>Web Development</h3>
-                    <p>HTML5, CSS3, JavaScript</p>
-                </div>
-
-                <div class="skill-card">
-                    <span class="skill-icon">⌘</span>
-                    <h3>Operating Systems</h3>
-                    <p>Linux, Kali Linux, Windows</p>
-                </div>
-
-                <div class="skill-card">
-                    <span class="skill-icon">⌕</span>
-                    <h3>Cybersecurity</h3>
-                    <p>Networking, Nmap, Security Fundamentals</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section class="section" id="projects">
-            <div class="section-heading">
-                <p class="section-label">03 / SELECTED WORK</p>
-                <h2>Projects I've <span>Built</span></h2>
-                <p class="section-subtitle">
-                    Practical experiments, tools and development work.
-                </p>
-            </div>
-
-            <div class="projects-grid">
-
-                <article class="project-card">
-                    <div class="project-top">
-                        <span class="project-number">PROJECT_01</span>
-                        <span class="project-symbol">⌘</span>
-                    </div>
-                    <h3>Nmap Wrapper</h3>
-                    <p>
-                        A Python command-line utility that wraps Nmap
-                        to simplify network scanning workflows.
-                    </p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Nmap</span>
-                        <span>Linux</span>
-                    </div>
-                    <a href="https://github.com/atharvverma29/nmap-wrapper"
-                       target="_blank" rel="noopener noreferrer"
-                       class="project-link">View on GitHub ↗</a>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-top">
-                        <span class="project-number">PROJECT_02</span>
-                        <span class="project-symbol">⌁</span>
-                    </div>
-                    <h3>PhishLab</h3>
-                    <p>
-                        A hackathon project exploring phishing risk analysis,
-                        URL inspection and web security checks.
-                    </p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Flask</span>
-                        <span>Cybersecurity</span>
-                    </div>
-                    <span class="project-note">
-                        Add your repository link when published.
-                    </span>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-top">
-                        <span class="project-number">PROJECT_03</span>
-                        <span class="project-symbol">◈</span>
-                    </div>
-                    <h3>CampusShield</h3>
-                    <p>
-                        A proposed campus-focused security tool for
-                        inspecting suspicious URLs, messages and QR codes.
-                    </p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Flask</span>
-                        <span>OpenCV</span>
-                    </div>
-                    <span class="project-note">
-                        Development concept / work in progress.
-                    </span>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Certifications Section -->
-        <section class="section" id="certifications">
-            <div class="section-heading">
-                <p class="section-label">04 / LEARNING JOURNEY</p>
-                <h2>Certifications & <span>Learning</span></h2>
-            </div>
-
-            <div class="cert-list">
-                <div class="cert-card">
-                    <div>
-                        <h3>Python Programming</h3>
-                        <p>Infosys</p>
-                    </div>
-                    <span class="cert-status">COMPLETED</span>
-                </div>
-
-                <div class="cert-card">
-                    <div>
-                        <h3>Computational Thinking</h3>
-                        <p>University of Michigan · Coursera</p>
-                    </div>
-                    <span class="cert-status">COMPLETED</span>
-                </div>
-
-                <div class="cert-card">
-                    <div>
-                        <h3>Cybersecurity Fundamentals</h3>
-                        <p>Self-directed learning</p>
-                    </div>
-                    <span class="cert-status learning">LEARNING</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section class="section contact-section" id="contact">
-            <div class="section-heading">
-                <p class="section-label">05 / CONTACT</p>
-                <h2>Let's <span>Connect</span></h2>
-                <p class="section-subtitle">
-                    Interested in cybersecurity, collaboration or
-                    discussing technology? Feel free to connect.
-                </p>
-            </div>
-
-            <div class="contact-buttons">
-                <a href="https://github.com/atharvverma29"
-                   target="_blank" rel="noopener noreferrer"
-                   class="btn btn-secondary">GitHub ↗</a>
-
-                <a href="https://www.linkedin.com/"
-                   target="_blank" rel="noopener noreferrer"
-                   class="btn btn-primary">LinkedIn ↗</a>
-            </div>
-        </section>
     </main>
 
-    <footer>
-        <p>© <span id="year"></span> Atharv Verma. Built with curiosity & code.</p>
-        <a href="#home">Back to top ↑</a>
-    </footer>
-
     <script src="script.js"></script>
+
 </body>
 </html>
