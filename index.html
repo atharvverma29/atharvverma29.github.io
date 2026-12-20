@@ -1,733 +1,399 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atharv Verma | Cybersecurity Portfolio</title>
+<meta name="description" content="Atharv Verma - first-year B.Tech CSE student at Bennett University building security tools in Python and working toward offensive security.">
+<meta name="theme-color" content="#040c10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040c10; --bg2:#08171d; --card:#0b1d25; --line:#16323d;
+  --text:#e6f4f7; --muted:#8fb0ba; --cyan:#27d8f0; --blue:#3b82f6; --glow:rgba(39,216,240,.18);
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:88px 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:40px}
+.sec-tag{font-family:var(--mono);font-size:.82rem;color:var(--cyan);margin-bottom:10px;display:block}
 
-    <meta name="description"
-        content="Atharv Verma - Cybersecurity student, aspiring penetration tester and developer.">
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(4,12,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:1.25rem}
+.logo span{color:var(--cyan)}
+.links{display:flex;gap:26px;align-items:center;font-size:.95rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:500;border:1px solid var(--line);transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--text);background:transparent}
+.btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#02161c;border:0;font-weight:700;box-shadow:0 8px 28px var(--glow)}
+.btn.primary:hover{box-shadow:0 10px 36px rgba(39,216,240,.35)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:8px;font-size:1.1rem;cursor:pointer}
 
-    <title>Atharv Verma | Cybersecurity Portfolio</title>
+/* hero */
+.hero{padding:140px 0 70px;background:radial-gradient(900px 420px at 80% 10%,rgba(59,130,246,.16),transparent 65%),radial-gradient(700px 380px at 5% 30%,rgba(39,216,240,.1),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:99px;color:var(--muted);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+.grad{background:linear-gradient(120deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:1.1rem;max-width:52ch;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{font-size:.88rem;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.photo{position:relative;max-width:400px;margin:0 auto}
+.photo .frame{border-radius:26px;padding:3px;background:linear-gradient(160deg,var(--cyan),var(--blue) 60%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 90px var(--glow)}
+.photo img{display:block;width:100%;height:auto;border-radius:24px;aspect-ratio:1/1;object-fit:cover;background:var(--bg2)}
+.float{position:absolute;font-size:.82rem;font-weight:500;padding:8px 14px;border-radius:12px;background:rgba(11,29,37,.92);border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.5);animation:bob 5s ease-in-out infinite}
+.float.a{top:8%;left:-8%}.float.b{top:42%;right:-9%;animation-delay:-1.6s}.float.c{bottom:7%;left:-5%;animation-delay:-3.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{background:var(--bg2);padding:22px 16px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--cyan)}
+.stat span{font-size:.85rem;color:var(--muted)}
 
-    <link rel="stylesheet" href="style.css">
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:16px}
+.about-grid p strong{color:var(--text);font-weight:500}
+.term{background:#030a0d;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--bg2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2a4450}
+.term-bar i:nth-child(1){background:#ff5f56}.term-bar i:nth-child(2){background:#ffbd2e}.term-bar i:nth-child(3){background:#27c93f}
+.term-bar em{margin-left:8px;font-style:normal}
+.term pre{font-family:var(--mono);font-size:.86rem;line-height:1.9;padding:18px 20px;white-space:pre-wrap;color:var(--muted)}
+.term .k{color:var(--cyan)}.term .ok{color:#34d399}.term .w{color:var(--text)}
+.caret{display:inline-block;width:8px;height:1em;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+/* journey */
+.journey{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.journey::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--line))}
+.step{position:relative;text-align:center;padding:0 6px}
+.node{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg);border:2px solid var(--cyan);color:var(--cyan);position:relative;z-index:1}
+.step.now .node{background:var(--cyan);color:#02161c;box-shadow:0 0 0 6px var(--glow)}
+.step.next .node{border-color:var(--line);color:var(--muted)}
+.step h3{font-size:1.05rem;margin-bottom:6px}
+.step p{font-size:.9rem;color:var(--muted)}
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+/* skills */
+.arsenal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s}
+.group:hover{border-color:var(--cyan)}
+.group h3{font-size:1.1rem;margin-bottom:4px}
+.group .state{font-family:var(--mono);font-size:.76rem;color:var(--cyan);margin-bottom:12px;display:block}
+.group p{font-size:.92rem;color:var(--muted);margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-family:var(--mono);font-size:.78rem;padding:5px 11px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.proj:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.proj .term{border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}
+.proj .term pre{padding:14px 18px;font-size:.82rem;line-height:1.8}
+.proj-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj-body h3{font-size:1.3rem}
+.proj-body p{color:var(--muted);font-size:.95rem;flex:1}
+.proj-body a.btn{align-self:flex-start;padding:9px 18px;font-size:.92rem}
+
+/* contact */
+.contact-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:40px}
+.reach a{display:flex;flex-direction:column;padding:14px 0;border-bottom:1px solid var(--line)}
+.reach a small{color:var(--muted);font-size:.8rem}
+.reach a:hover b{color:var(--cyan)}
+form{display:grid;gap:14px}
+label{font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px var(--glow)}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:.8rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+
+/* extra effects */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 12px var(--cyan)}
+.hero{position:relative;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.typed{border-right:3px solid var(--cyan);padding-right:4px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.links a.active:not(.btn){color:var(--cyan)}
+.photo .frame{transition:transform .15s ease-out;transform-style:preserve-3d;will-change:transform}
+.photo .frame::after{content:"";position:absolute;inset:0;border-radius:26px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 60%);pointer-events:none}
+.group,.proj,.stat,.step{position:relative}
+.group::before,.proj::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(39,216,240,.13),transparent 65%)}
+.group:hover::before,.proj:hover::before{opacity:1}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.journey::before{transform-origin:left;transform:scaleX(0);transition:transform 1.3s ease .2s}
+.journey.in::before{transform:scaleX(1)}
+.btn.primary{background-size:200% 100%;transition:background-position .4s,transform .2s,box-shadow .2s}
+.btn.primary:hover{background-position:100% 0}
+@media(max-width:900px){
+  .hero-grid,.about-grid,.contact-box,.projects{grid-template-columns:1fr}
+  .photo{max-width:340px;order:-1}
+  .journey{grid-template-columns:1fr 1fr;row-gap:34px}.journey::before{display:none}
+  .arsenal{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .float.a{left:-2%}.float.b{right:-2%}.float.c{left:-2%}
+  .menu{display:block}
+  .links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:8px 22px 18px}
+  .links.open{display:flex}.links a{padding:12px 0;width:100%}
+  section{padding:64px 0}.contact-box{padding:26px}
+}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}#net{display:none}*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
-
 <body>
 
-    <!-- Navigation Bar -->
-    <header class="header">
-        <nav class="navbar">
-
-            <a href="#" class="logo">
-                AV<span>.</span>
-            </a>
-
-            <button class="menu-toggle" id="menu-toggle"
-                aria-label="Toggle navigation" aria-expanded="false">
-                ☰
-            </button>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
-        </nav>
-    </header>
-
-
-    <!-- Hero Section -->
-    <main>
-
-        <section class="hero" id="home">
-
-            <div class="hero-content">
-
-                <p class="hero-tag">
-                    <span class="status-dot"></span>
-                    CYBERSECURITY STUDENT & DEVELOPER
-                </p>
-
-                <h1>
-                    Hi, I'm <span>Atharv Verma.</span>
-                </h1>
-
-                <h2>
-                    Building skills. Exploring security.
-                    Creating solutions.
-                </h2>
-
-                <p class="hero-description">
-                    I'm a Computer Science student specializing in
-                    Cyber Security 
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#projects" class="btn btn-primary">
-                        Explore My Work
-                    </a>
-
-                    <a href="#contact" class="btn btn-outline">
-                        Get In Touch
-                    </a>
-
-                </div>
-
-                <div class="social-links">
-
-                    <a href="https://github.com/atharvverma29"
-                        target="_blank" rel="noopener noreferrer">
-                        GitHub ↗
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/atharv-verma-a487b7428/"
-                        target="_blank" rel="noopener noreferrer">
-                        LinkedIn ↗
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="hero-decoration">
-                <div class="glow-circle"></div>
-                <div class="hero-card">
-                    <span class="terminal-label">PROFILE_STATUS</span>
-                    <p><span class="terminal-green">●</span> Learning Mode Active</p>
-                    <p>Field: Cybersecurity</p>
-                    <p>Focus: Network Security</p>
-                    <p>Goal: Offensive Security</p>
-                    <p class="terminal-bottom">root@atharv:~$ <span>_</span></p>
-                </div>
-            </div>
-
-        </section>
-
-<!-- ABOUT SECTION -->
-
-<section class="about section-padding" id="about">
-
-    <div class="section-heading">
-        <p class="section-tag">GET TO KNOW ME</p>
-        <h2>About <span>Me.</span></h2>
-        <p class="section-subtitle">
-            A little about my background, interests and goals.
-        </p>
+<div id="bar"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a href="#home" class="logo">AV<span>.</span></a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="btn primary" style="padding:9px 18px">Get in touch</a>
     </div>
+  </div>
+</nav>
 
-    <div class="about-container">
-
-        <!-- LEFT SIDE -->
-        <div class="about-content">
-
-            <h3>Exploring the world of Cybersecurity.</h3>
-
-            <p>
-                I'm Atharv Verma, a Computer Science undergraduate at Bennett University.
-            </p>
-
-            <p>
-                I'm interested in understanding how systems,
-                networks and applications work, and how they
-                can be secured against potential threats.
-            </p>
-
-            <p>
-                Currently, I'm developing my foundations in
-                Python programming, computer networking,
-                Linux and cybersecurity through hands-on
-                learning and practical projects.
-            </p>
-
-            <p>
-                My long-term goal is to build a career in
-                offensive security, particularly penetration
-                testing and red teaming.
-            </p>
-
-            <a href="#projects" class="about-link">
-                Explore my projects →
-            </a>
-
+<header class="hero" id="home">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="pill"><span class="dot"></span>Open to cybersecurity internships</div>
+        <h1>Hi, I'm Atharv Verma. I like to <span class="grad typed" id="typed">scan networks</span><br>and see what's underneath.</h1>
+        <p class="sub">First-year B.Tech CSE student at Bennett University. I write Python tools, live in a Kali VM, and spend my free time figuring out how networks and web apps actually work—and break.</p>
+        <div class="chips">
+          <span class="chip">🐍 Python</span><span class="chip">🧪 Side projects</span><span class="chip">🛡 Network security</span><span class="chip">🎯 Offensive security</span>
         </div>
-
-
-        <!-- RIGHT SIDE -->
-        <div class="about-profile">
-
-            <div class="profile-top">
-                <div class="profile-icon">AV</div>
-
-                <div>
-                    <h3>Atharv Verma</h3>
-                    <p>Cybersecurity Student</p>
-                </div>
-            </div>
-
-            <div class="profile-divider"></div>
-
-            <div class="profile-detail">
-                <span>EDUCATION</span>
-                <p>B.Tech CSE - Cyber Security</p>
-            </div>
-
-            <div class="profile-detail">
-                <span>UNIVERSITY</span>
-                <p>Bennett University</p>
-            </div>
-
-            <div class="profile-detail">
-                <span>PRIMARY INTEREST</span>
-                <p>Offensive Security</p>
-            </div>
-
-            <div class="profile-detail">
-                <span>CAREER DIRECTION</span>
-                <p>Penetration Testing & Red Teaming</p>
-            </div>
-
-            <div class="profile-detail">
-                <span>LOCATION</span>
-                <p>India</p>
-            </div>
-
+        <div class="cta">
+          <a href="#projects" class="btn primary">See my projects</a>
+          <a href="#contact" class="btn">Say hi</a>
+          <a href="https://github.com/atharvverma29" class="btn" target="_blank" rel="noopener">GitHub</a>
         </div>
-
+      </div>
+      <div class="photo">
+        <div class="frame"><img src="atharv.png" alt="Portrait of Atharv Verma in a navy blazer" width="800" height="800"></div>
+        <span class="float a">🛡 Cybersecurity</span>
+        <span class="float b">🐍 Python builder</span>
+        <span class="float c">🎯 Aspiring pen-tester</span>
+      </div>
     </div>
-
-
-    <!-- INTEREST CARDS -->
-    <div class="about-cards">
-
-        <div class="about-card">
-            <span class="card-number">01</span>
-            <h3>Cybersecurity</h3>
-            <p>
-                Learning security fundamentals, vulnerability
-                assessment and offensive security concepts.
-            </p>
-        </div>
-
-        <div class="about-card">
-            <span class="card-number">02</span>
-            <h3>Networking & Linux</h3>
-            <p>
-                Exploring network fundamentals, system
-                administration and command-line tools.
-            </p>
-        </div>
-
-        <div class="about-card">
-            <span class="card-number">03</span>
-            <h3>Development</h3>
-            <p>
-                Building practical projects using Python
-                and web technologies to strengthen my skills.
-            </p>
-        </div>
-
+    <div class="stats">
+      <div class="stat rv"><b data-count="2">2</b><span>Security tools shipped</span></div>
+      <div class="stat rv"><b>Year 1</b><span>B.Tech CSE student</span></div>
+      <div class="stat rv"><b>Kali</b><span>VirtualBox practice lab</span></div>
+      <div class="stat rv"><b>Red team</b><span>Long-term goal</span></div>
     </div>
+  </div>
+</header>
 
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="sec-tag">about me</span>
+      <h2>I like knowing what's actually happening under the hood.</h2>
+      <p>I'm studying Computer Science with a cyber security specialization at <strong>Bennett University</strong>. Rather than sticking strictly to slides and exams, I'd rather spin up a VM, read how TCP/IP behaves, and write scripts to test things myself.</p>
+      <p>Right now my focus is sharpening my basics in <strong>Python, Linux, and networking</strong> while working toward offensive security—penetration testing and red teaming.</p>
+      <a href="#projects" class="btn">Check out my code</a>
+    </div>
+    <div class="term rv" aria-label="Profile summary">
+      <div class="term-bar"><i></i><i></i><i></i><em>profile.sh</em></div>
+<pre><span class="k">name</span>       <span class="w">Atharv Verma</span>
+<span class="k">education</span>  <span class="w">B.Tech CSE (Cyber Security)</span>
+<span class="k">university</span> <span class="w">Bennett University</span>
+<span class="k">location</span>   <span class="w">Gurgaon, India</span>
+<span class="k">focus</span>      <span class="w">Network security</span>
+<span class="k">goal</span>       <span class="w">Penetration testing, red teaming</span>
+<span class="k">status</span>     <span class="ok">building &amp; breaking in labs</span>
+<span class="k">$</span> <span class="caret"></span></pre>
+    </div>
+  </div>
 </section>
 
-<!-- SKILLS SECTION -->
-
-<section class="skills section-padding" id="skills">
-
-    <div class="section-heading">
-        <p class="section-tag">WHAT I'M LEARNING</p>
-
-        <h2>Technical <span>Skills.</span></h2>
-
-        <p class="section-subtitle">
-            Technologies and tools I'm exploring through
-            coursework, self-learning and practical projects.
-        </p>
+<section id="journey" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">roadmap</span>
+    <h2>Where I'm at</h2>
+    <p class="lead">My path from basics to offensive security. Everything I build along the way goes straight onto GitHub.</p>
+    <div class="journey" id="jr">
+      <div class="step rv"><div class="node">1</div><h3>Foundations</h3><p>Python, Linux, networking basics, and Git.</p></div>
+      <div class="step now rv"><div class="node">2</div><h3>Recon and tooling</h3><p>Writing CLI tools for scanning and URL checks.</p></div>
+      <div class="step next rv"><div class="node">3</div><h3>Vuln assessment</h3><p>Web security, basic exploitation, and write-ups.</p></div>
+      <div class="step next rv"><div class="node">4</div><h3>Offensive security</h3><p>Penetration testing and red team engagements.</p></div>
     </div>
-
-
-    <div class="skills-grid">
-
-        <!-- PROGRAMMING -->
-        <div class="skill-card">
-
-            <div class="skill-card-header">
-                <span class="skill-icon">&lt;/&gt;</span>
-                <span class="skill-index">01</span>
-            </div>
-
-            <h3>Programming</h3>
-
-            <p class="skill-description">
-                Building programming fundamentals and
-                problem-solving skills.
-            </p>
-
-            <div class="skill-tags">
-                <span>Python</span>
-            </div>
-
-            <div class="skill-status">
-                <span class="status-indicator"></span>
-                Currently Learning
-            </div>
-
-        </div>
-
-
-        <!-- WEB DEVELOPMENT -->
-        <div class="skill-card">
-
-            <div class="skill-card-header">
-                <span class="skill-icon">WEB</span>
-                <span class="skill-index">02</span>
-            </div>
-
-            <h3>Web Development</h3>
-
-            <p class="skill-description">
-                Creating responsive websites and
-                exploring frontend development.
-            </p>
-
-            <div class="skill-tags">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-            </div>
-
-            <div class="skill-status">
-                <span class="status-indicator"></span>
-                Currently Learning
-            </div>
-
-        </div>
-
-
-        <!-- CYBERSECURITY -->
-        <div class="skill-card">
-
-            <div class="skill-card-header">
-                <span class="skill-icon">SEC</span>
-                <span class="skill-index">03</span>
-            </div>
-
-            <h3>Cybersecurity</h3>
-
-            <p class="skill-description">
-                Exploring security fundamentals,
-                reconnaissance and vulnerability assessment.
-            </p>
-
-            <div class="skill-tags">
-                <span>Nmap</span>
-                <span>Reconnaissance</span>
-                <span>Security Fundamentals</span>
-            </div>
-
-            <div class="skill-status">
-                <span class="status-indicator"></span>
-                Learning Through Projects
-            </div>
-
-        </div>
-
-
-        <!-- OPERATING SYSTEMS -->
-        <div class="skill-card">
-
-            <div class="skill-card-header">
-                <span class="skill-icon">OS</span>
-                <span class="skill-index">04</span>
-            </div>
-
-            <h3>Operating Systems</h3>
-
-            <p class="skill-description">
-                Working with Linux environments
-                and command-line tools.
-            </p>
-
-            <div class="skill-tags">
-                <span>Linux</span>
-                <span>Kali Linux</span>
-            </div>
-
-            <div class="skill-status">
-                <span class="status-indicator"></span>
-                Practicing
-            </div>
-
-        </div>
-
-
-        <!-- NETWORKING -->
-        <div class="skill-card">
-
-            <div class="skill-card-header">
-                <span class="skill-icon">NET</span>
-                <span class="skill-index">05</span>
-            </div>
-
-            <h3>Networking</h3>
-
-            <p class="skill-description">
-                Understanding network communication,
-                protocols and reconnaissance.
-            </p>
-
-            <div class="skill-tags">
-                <span>TCP/IP</span>
-                <span>DNS</span>
-                <span>Ports</span>
-            </div>
-
-            <div class="skill-status">
-                <span class="status-indicator"></span>
-                Building Foundations
-            </div>
-
-        </div>
-
-
-        <!-- DEVELOPMENT TOOLS -->
-        <div class="skill-card">
-
-            <div class="skill-card-header">
-                <span class="skill-icon">DEV</span>
-                <span class="skill-index">06</span>
-            </div>
-
-            <h3>Development Tools</h3>
-
-            <p class="skill-description">
-                Using development environments and
-                version control for project development.
-            </p>
-
-            <div class="skill-tags">
-                <span>VS Code</span>
-                <span>Git</span>
-                <span>GitHub</span>
-            </div>
-
-            <div class="skill-status">
-                <span class="status-indicator"></span>
-                Practicing
-            </div>
-
-        </div>
-
-    </div>
-
+  </div>
 </section>
 
-<!-- PROJECTS SECTION -->
-
-<section class="projects section-padding" id="projects">
-
-    <div class="section-heading">
-
-        <p class="section-tag">MY WORK</p>
-
-        <h2>Featured <span>Projects.</span></h2>
-
-        <p class="section-subtitle">
-            Practical projects where I apply my programming
-            and cybersecurity knowledge.
-        </p>
-
+<section id="skills">
+  <div class="wrap">
+    <span class="sec-tag">skills</span>
+    <h2>What I'm working with</h2>
+    <p class="lead">The stack I actually use in my labs, coursework, and GitHub repos.</p>
+    <div class="arsenal">
+      <div class="group rv"><h3>🛡 Cybersecurity</h3><span class="state">learning by doing</span><p>Reconnaissance, scanning workflows, and phishing checks.</p><div class="tags"><span>Nmap</span><span>Reconnaissance</span><span>Phishing analysis</span></div></div>
+      <div class="group rv"><h3>🐧 Linux &amp; networking</h3><span class="state">daily practice</span><p>Terminal workflows and watching how traffic actually moves.</p><div class="tags"><span>Linux</span><span>Kali Linux</span><span>TCP/IP</span><span>DNS</span><span>Ports</span></div></div>
+      <div class="group rv"><h3>🐍 Programming</h3><span class="state">building tools</span><p>Scripting small CLI utilities and lightweight web backends.</p><div class="tags"><span>Python</span><span>Flask</span><span>CLI tools</span></div></div>
+      <div class="group rv"><h3>🌐 Web dev</h3><span class="state">picking it up</span><p>Putting together simple frontends for my security tools.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+      <div class="group rv"><h3>🧰 Dev tools</h3><span class="state">every project</span><p>Version control, editing, and keeping repos tidy.</p><div class="tags"><span>VS Code</span><span>Git</span><span>GitHub</span></div></div>
     </div>
-
-
-    <div class="projects-grid">
-
-
-        <!-- PROJECT 1 -->
-
-        <article class="project-card">
-
-            <div class="project-visual visual-one">
-
-                <span class="project-visual-label">
-                    NETWORK RECONNAISSANCE
-                </span>
-
-                <div class="project-terminal">
-                    <p>root@recon:~$ python main.py</p>
-                    <p>Initializing reconnaissance...</p>
-                    <p class="project-terminal-green">
-                        [✓] Tool initialized
-                    </p>
-                    <p>root@recon:~$ <span>_</span></p>
-                </div>
-
-            </div>
-
-            <div class="project-info">
-
-                <div class="project-meta">
-                    <span>01 / SECURITY TOOL</span>
-                    <span class="project-status">Built</span>
-                </div>
-
-                <h3>Network Recon Tool</h3>
-
-                <p>
-                    A Python-based network reconnaissance
-                    tool designed to perform structured
-                    target validation and reconnaissance tasks.
-                </p>
-
-                <div class="project-tags">
-                    <span>Python</span>
-                    <span>Networking</span>
-                    <span>CLI</span>
-                </div>
-
-                <a href="https://github.com/atharvverma29/Network---Recon---Tool"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link">
-                    View on GitHub ↗
-                </a>
-
-            </div>
-
-        </article>
-
-
- 
-        <!-- PROJECT 3 -->
-
-        <article class="project-card">
-
-            <div class="project-visual visual-three">
-
-                <span class="project-visual-label">
-                    PHISHING ANALYSIS
-                </span>
-
-                <div class="project-terminal">
-                    <p>root@phishlab:~$ python app.py</p>
-                    <p>Initializing Flask application...</p>
-                    <p class="project-terminal-green">
-                        [✓] Analysis interface ready
-                    </p>
-                    <p>root@phishlab:~$ <span>_</span></p>
-                </div>
-
-            </div>
-
-            <div class="project-info">
-
-                <div class="project-meta">
-                    <span>03 / SECURITY APPLICATION</span>
-                    <span class="project-status">Built</span>
-                </div>
-
-                <h3>PhishGuard</h3>
-
-                <p>
-                    A web-based security analysis project
-                    exploring suspicious URLs, security
-                    headers and phishing risk assessment.
-                </p>
-
-                <div class="project-tags">
-                    <span>Python</span>
-                    <span>Flask</span>
-                    <span>Web Security</span>
-                </div>
-
-                <a href="https://github.com/atharvverma29/PhishGuard"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link">
-                    View on GitHub ↗
-                </a>
-                </span>
-
-            </div>
-
-        </article>
-
-
-    </div>
-
+  </div>
 </section>
 
-<!-- CONTACT SECTION -->
-
-<section class="contact section-padding" id="contact">
-
-    <div class="contact-container">
-
-        <div class="section-heading">
-
-            <p class="section-tag">GET IN TOUCH</p>
-
-            <h2>Let's <span>Connect.</span></h2>
-
-            <p class="section-subtitle">
-                Interested in cybersecurity, technology,
-                projects or collaboration? Feel free to reach out.
-            </p>
-
+<section id="projects" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <span class="sec-tag">projects</span>
+    <h2>Things I've built</h2>
+    <p class="lead">Small, focused projects I wrote to turn theory into working code.</p>
+    <div class="projects">
+      <article class="proj rv">
+        <div class="term"><div class="term-bar"><i></i><i></i><i></i><em>recon</em></div>
+<pre><span class="k">$</span> python main.py
+Initializing reconnaissance...
+<span class="ok">[✓]</span> Tool initialized</pre></div>
+        <div class="proj-body">
+          <h3>Network Recon Tool</h3>
+          <p>A CLI tool written in Python to automate target validation and basic network recon without typing out every flag by hand.</p>
+          <div class="tags"><span>Python</span><span>Networking</span><span>CLI</span></div>
+          <a class="btn" href="https://github.com/atharvverma29/Network---Recon---Tool" target="_blank" rel="noopener">View on GitHub</a>
         </div>
-
-
-        <div class="contact-content">
-
-            <!-- LEFT SIDE -->
-
-            <div class="contact-message">
-
-                <h3>Have an opportunity or an idea?</h3>
-
-                <p>
-                    I'm always interested in connecting with
-                    people, learning about new
-                    opportunities and collaborating on
-                    meaningful projects.
-                </p>
-
-                <a href="mailto:avv20088@gmail.com"
-                    class="btn btn-primary">
-                    Send Me an Email ↗
-                </a>
-
-            </div>
-
-
-            <!-- RIGHT SIDE -->
-
-            <div class="contact-details">
-
-                <a href="mailto:avv20088@gmail.com"
-                    class="contact-item">
-
-                    <div class="contact-icon">@</div>
-
-                    <div>
-                        <span>EMAIL</span>
-                        <p>avv20088@gmail.com</p>
-                    </div>
-
-                    <span class="contact-arrow">↗</span>
-
-                </a>
-
-
-                <a href="https://github.com/atharvverma29"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-item">
-
-                    <div class="contact-icon">GH</div>
-
-                    <div>
-                        <span>GITHUB</span>
-                        <p>github.com/atharvverma29</p>
-                    </div>
-
-                    <span class="contact-arrow">↗</span>
-
-                </a>
-
-
-                <a href="https://www.linkedin.com/in/atharv-verma-a487b7428/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-item">
-
-                    <div class="contact-icon">IN</div>
-
-                    <div>
-                        <span>LINKEDIN</span>
-                        <p>Atharv Verma</p>
-                    </div>
-
-                    <span class="contact-arrow">↗</span>
-
-                </a>
-
-            </div>
-
+      </article>
+      <article class="proj rv">
+        <div class="term"><div class="term-bar"><i></i><i></i><i></i><em>phishguard</em></div>
+<pre><span class="k">$</span> python app.py
+Initializing Flask application...
+<span class="ok">[✓]</span> Analysis interface ready</pre></div>
+        <div class="proj-body">
+          <h3>PhishGuard</h3>
+          <p>A Flask web app that checks suspicious URLs and inspects HTTP security headers to flag phishing risks.</p>
+          <div class="tags"><span>Python</span><span>Flask</span><span>Web security</span></div>
+          <a class="btn" href="https://github.com/atharvverma29/PhishGuard" target="_blank" rel="noopener">View on GitHub</a>
         </div>
-
+      </article>
     </div>
-
+  </div>
 </section>
 
-
-</main>
-
-
-<!-- FOOTER -->
-
-<footer class="footer">
-
-    <div class="footer-container">
-
-        <div class="footer-brand">
-
-            <a href="#home" class="logo">
-                AV<span>.</span>
-            </a>
-
-            <p>
-                Learning, building and exploring
-                the world of cybersecurity.
-            </p>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 Atharv Verma. All rights reserved.
-            </p>
-
-            <a href="#home">
-                Back to top ↑
-            </a>
-
-        </div>
-
+<section id="contact">
+  <div class="wrap">
+    <span class="sec-tag">contact</span>
+    <h2>Got an internship, project, or just want to talk security?</h2>
+    <p class="lead">I'm actively looking for cybersecurity internships and always open to collaborating on tools or labs. Drop me a message below.</p>
+    <div class="contact-box rv">
+      <div class="reach">
+        <a href="mailto:avv20088@gmail.com"><small>Email</small><b>avv20088@gmail.com</b></a>
+        <a href="https://github.com/atharvverma29" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/atharvverma29</b></a>
+        <a href="https://www.linkedin.com/in/atharv-verma-a487b7428/" target="_blank" rel="noopener"><small>LinkedIn</small><b>Atharv Verma</b></a>
+      </div>
+      <form id="form">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Message<textarea name="msg" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+        <span class="note">Opens your email app with the message pre-filled.</span>
+      </form>
     </div>
+  </div>
+</section>
 
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Atharv Verma.</span>
+    <span>Built and deployed from scratch.</span>
+    <a href="#home">Back to top ↑</a>
+  </div>
 </footer>
 
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body=encodeURIComponent(f.get('msg')+'\n\n- '+f.get('name')+' ('+f.get('email')+')');
+  location.href='mailto:avv20088@gmail.com?subject='+encodeURIComponent('Portfolio message from '+f.get('name'))+'&body='+body;
+});
 
-
-    </main>
-
-    <script src="script.js"></script>
-
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* scroll progress + active nav */
+const bar=document.getElementById('bar'),secs=[...document.querySelectorAll('section[id]')],navA=[...links.querySelectorAll('a:not(.btn)')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur='';secs.forEach(x=>{if(x.getBoundingClientRect().top<140)cur=x.id});
+  navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+/* reveal on scroll with stagger + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);if(t.classList.contains('rv'))setTimeout(()=>t.classList.remove('rv','in'),1200)}}),{threshold:.15});
+document.querySelectorAll('.rv,.journey').forEach(el=>{
+  const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',(sib*0.08)+'s');io.observe(el)});
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const n=+el.dataset.count;let i=0;el.textContent='0';
+  const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},450);
+});
+/* typing headline */
+const typed=document.getElementById('typed');
+if(!reduce){
+  const words=['scan networks','write Python tools','dig into packets','learn red teaming'];let w=0,c=words[0].length,del=true,wait=1800;
+  (function tick(){
+    if(del){c--;if(c<0){c=0;del=false;w=(w+1)%words.length}}else{c++;if(c>=words[w].length){del=true;wait=1800}}
+    typed.textContent=words[w].slice(0,c)||'\u00a0';
+    const d=wait;wait=0;setTimeout(tick,d||(del?45:85));
+  })();
+}
+/* photo tilt + spotlight on cards */
+const frame=document.querySelector('.photo .frame');
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  frame.parentElement.addEventListener('mousemove',e=>{
+    const r=frame.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    frame.style.transform='perspective(900px) rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*14)+'deg)';
+    frame.style.setProperty('--mx',x*100+'%');frame.style.setProperty('--my',y*100+'%');
+  });
+  frame.parentElement.addEventListener('mouseleave',()=>frame.style.transform='');
+}
+document.querySelectorAll('.group,.proj').forEach(c=>c.addEventListener('mousemove',e=>{
+  const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+}));
+/* hero network background */
+const cv=document.getElementById('net');
+if(!reduce){
+  const ctx=cv.getContext('2d');let W,H,pts=[],mouse={x:-999,y:-999};
+  const size=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+    pts=Array.from({length:Math.min(70,Math.floor(W*H/16000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+  size();addEventListener('resize',size);
+  cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach((p,i)=>{
+      p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.fillStyle='rgba(39,216,240,.8)';ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,6.3);ctx.fill();
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<130){ctx.strokeStyle='rgba(39,216,240,'+(1-d/130)*.35+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+      const m=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+      if(m<160){ctx.strokeStyle='rgba(59,130,246,'+(1-m/160)*.7+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
+    });
+    requestAnimationFrame(draw);
+  })();
+}
+</script>
 </body>
 </html>
